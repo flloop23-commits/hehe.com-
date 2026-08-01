@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Link Official | Premium Cyber Biolink</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#030712',
+                            card: 'rgba(15, 23, 42, 0.75)',
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            indigo: '#6366f1',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 8s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'spin-slow': 'spin 3s linear infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Progress Bar Loading Animation */
+        @keyframes loadingProgress {
+            0% { width: 0%; }
+            50% { width: 70%; }
+            100% { width: 100%; }
+        }
+        .animate-progress {
+            animation: loadingProgress 1.2s ease-in-out forwards;
+        }
+
+        /* 1. ANIMASI PESAWAT TERBANG (FLYING SHUTTLES) */
+        @keyframes flyRight {
+            0% { transform: translateX(-200px) translateY(0); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateX(110vw) translateY(-50px); opacity: 0; }
+        }
+
+        @keyframes flyLeft {
+            0% { transform: translateX(100vw) translateY(0) scaleX(-1); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { transform: translateX(-200px) translateY(30px) scaleX(-1); opacity: 0; }
+        }
+
+        .cyber-ship-1 {
+            animation: flyRight 12s linear infinite;
+            animation-delay: 1.5s;
+        }
+        .cyber-ship-2 {
+            animation: flyLeft 18s linear infinite;
+            animation-delay: 4s;
+        }
+
+        /* 2. ANIMASI ROBOT AI (PATROL & HOVER) */
+        @keyframes robotPatrol {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(1deg); }
+        }
+        @keyframes robotGlow {
+            0%, 100% { filter: drop-shadow(0 0 10px rgba(6, 182, 212, 0.4)); }
+            50% { filter: drop-shadow(0 0 25px rgba(6, 182, 212, 0.8)); }
+        }
+
+        .cyber-robot {
+            animation: robotPatrol 5s ease-in-out infinite, robotGlow 3s ease-in-out infinite;
+        }
+
+        /* 3. ANIMASI GEDUNG & LAMPU KOTA */
+        @keyframes cityPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+        .city-lights {
+            animation: cityPulse 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-brand-dark text-slate-100 font-sans min-h-screen flex flex-col justify-between items-center relative overflow-x-hidden selection:bg-brand-cyan selection:text-black">
+
+    <!-- ==================== PREMIUM LOADING SCREEN ==================== -->
+    <div id="loader" class="fixed inset-0 z-50 bg-brand-dark flex flex-col items-center justify-center transition-opacity duration-700 ease-out">
+        <div class="absolute w-72 h-72 bg-brand-cyan/20 rounded-full blur-3xl animate-pulse"></div>
+        <div class="relative z-10 flex flex-col items-center">
+            <div class="relative w-20 h-20 mb-6 flex items-center justify-center">
+                <div class="absolute inset-0 rounded-full border-2 border-slate-800 border-t-cyan-400 animate-spin"></div>
+                <div class="absolute inset-2 rounded-full border-2 border-slate-800 border-b-blue-500 animate-spin-slow"></div>
+                <i class="fa-solid fa-bolt text-cyan-400 text-xl animate-pulse"></i>
+            </div>
+            <span class="text-xs font-bold tracking-[0.3em] uppercase text-cyan-400 mb-2">INITIALIZING CITY</span>
+            <p class="text-slate-400 text-xs font-light tracking-wide mb-4">Memuat Pengalaman Cyberpunk...</p>
+            <div class="w-48 h-1 bg-slate-800 rounded-full overflow-hidden relative">
+                <div class="h-full bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-500 rounded-full animate-progress"></div>
+            </div>
+        </div>
+    </div>
+    <!-- ==================== END LOADING SCREEN ==================== -->
+
+
+    <!-- ==================== CYBERPUNK ANIMATED BACKGROUND ==================== -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        
+        <!-- Background Grid & Glowing Orbs -->
+        <div class="absolute inset-0 bg-[radial-gradient(rgba(59,130,246,0.1)_1px,transparent_0)] bg-[size:32px_32px]"></div>
+        <div class="absolute top-1/4 -left-20 w-96 h-96 bg-brand-cyan/15 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute bottom-10 -right-20 w-[30rem] h-[30rem] bg-brand-indigo/20 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 2s;"></div>
+
+        <!-- SILUET KOTA CYBERPUNK (CITY SILHOUETTE) -->
+        <svg class="absolute bottom-0 w-full h-80 text-slate-900/90" preserveAspectRatio="none" viewBox="0 0 1200 400" fill="currentColor">
+            <!-- Gedung Belakang -->
+            <path d="M0,400 L0,180 L40,180 L40,220 L90,220 L90,140 L150,140 L150,400 M200,400 L200,100 L260,100 L260,400 M320,400 L320,160 L380,160 L380,210 L430,210 L430,400 M500,400 L500,80 L580,80 L580,400 M650,400 L650,190 L720,190 L720,400 M790,400 L790,120 L870,120 L870,400 M930,400 L930,170 L1000,170 L1000,400 M1060,400 L1060,90 L1140,90 L1140,400 M1200,400 L1200,150 L1200,400" opacity="0.5"/>
+            <!-- Gedung Depan -->
+            <path d="M20,400 L20,250 L70,250 L70,400 M120,400 L120,200 L180,200 L180,230 L220,230 L220,400 M280,400 L280,180 L350,180 L350,400 M410,400 L410,240 L480,240 L480,400 M540,400 L540,150 L610,150 L610,400 M680,400 L680,220 L750,220 L750,400 M820,400 L820,160 L900,160 L900,400 M960,400 L960,230 L1040,230 L1040,400 M1100,400 L1100,200 L1180,200 L1180,400"/>
+        </svg>
+
+        <!-- LAMPU NEON GEDUNG (CITY LIGHTS) -->
+        <div class="city-lights absolute bottom-0 w-full h-80 pointer-events-none">
+            <div class="absolute bottom-40 left-[15%] w-1.5 h-12 bg-cyan-400 blur-[1px]"></div>
+            <div class="absolute bottom-60 left-[27%] w-2 h-20 bg-blue-500 blur-[1px]"></div>
+            <div class="absolute bottom-32 left-[45%] w-3 h-8 bg-cyan-300 blur-[1px]"></div>
+            <div class="absolute bottom-52 left-[68%] w-1.5 h-16 bg-indigo-500 blur-[1px]"></div>
+            <div class="absolute bottom-44 left-[85%] w-2 h-10 bg-cyan-400 blur-[1px]"></div>
+        </div>
+
+        <!-- PESAWAT TERBANG 1 (Cyber Fighter Right) -->
+        <div class="cyber-ship-1 absolute top-24 left-0">
+            <svg class="w-16 h-8 text-cyan-400" viewBox="0 0 100 50" fill="currentColor">
+                <path d="M0,25 L40,10 L80,20 L100,25 L80,30 L40,40 Z" />
+                <circle cx="85" cy="25" r="3" fill="#67e8f9" />
+                <polygon points="-20,22 0,25 -20,28" fill="#06b6d4" opacity="0.8"/>
+            </svg>
+        </div>
+
+        <!-- PESAWAT TERBANG 2 (Cyber Cruiser Left) -->
+        <div class="cyber-ship-2 absolute top-48 right-0">
+            <svg class="w-20 h-10 text-blue-500" viewBox="0 0 100 50" fill="currentColor">
+                <path d="M10,25 L50,5 L90,15 L100,25 L90,35 L50,45 Z" />
+                <line x1="20" y1="25" x2="80" y2="25" stroke="#a5f3fc" stroke-width="2"/>
+                <polygon points="-25,20 0,25 -25,30" fill="#3b82f6" opacity="0.9"/>
+            </svg>
+        </div>
+
+        <!-- ROBOT AI PATROL -->
+        <div class="cyber-robot absolute bottom-12 right-6 md:right-20 w-32 sm:w-40 h-auto hidden sm:block opacity-90">
+            <svg viewBox="0 0 200 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Head & Visor -->
+                <rect x="70" y="30" width="60" height="40" rx="10" fill="#0f172a" stroke="#06b6d4" stroke-width="3"/>
+                <rect x="80" y="42" width="40" height="12" rx="4" fill="#06b6d4"/>
+                <circle cx="90" cy="48" r="2" fill="#ffffff"/>
+                <circle cx="110" cy="48" r="2" fill="#ffffff"/>
+                <!-- Antenna -->
+                <line x1="100" y1="30" x2="100" y2="15" stroke="#06b6d4" stroke-width="3"/>
+                <circle cx="100" cy="12" r="4" fill="#3b82f6"/>
+                <!-- Torso / Body -->
+                <path d="M50,85 L150,85 L135,180 L65,180 Z" fill="#0f172a" stroke="#3b82f6" stroke-width="3"/>
+                <circle cx="100" cy="125" r="16" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
+                <polygon points="100,115 108,130 92,130" fill="#06b6d4"/>
+                <!-- Shoulders & Arms -->
+                <rect x="25" y="88" width="22" height="60" rx="8" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
+                <rect x="153" y="88" width="22" height="60" rx="8" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
+                <!-- Legs / Thrusters -->
+                <rect x="70" y="185" width="22" height="60" rx="6" fill="#0f172a" stroke="#3b82f6" stroke-width="2"/>
+                <rect x="108" y="185" width="22" height="60" rx="6" fill="#0f172a" stroke="#3b82f6" stroke-width="2"/>
+                <!-- Hover Jet Engine Glow -->
+                <ellipse cx="81" cy="250" rx="8" ry="15" fill="#06b6d4" opacity="0.8"/>
+                <ellipse cx="119" cy="250" rx="8" ry="15" fill="#06b6d4" opacity="0.8"/>
+            </svg>
+        </div>
+
+    </div>
+    <!-- ==================== END BACKGROUND ==================== -->
+
+
+    <!-- MAIN CONTAINER CARD -->
+    <main class="w-full max-w-md px-5 py-12 relative z-10 flex flex-col items-center mx-auto min-h-screen justify-between">
+
+        <div class="w-full flex flex-col items-center">
+            <!-- HEADER / PROFILE SECTION -->
+            <header class="text-center w-full flex flex-col items-center">
+                
+                <!-- Avatar Ring with Glow -->
+                <div class="relative group cursor-pointer mb-5">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-brand-cyan via-brand-blue to-brand-indigo rounded-full blur-md opacity-75 group-hover:opacity-100 transition duration-500 animate-pulse"></div>
+                    <div class="relative w-28 h-28 rounded-full overflow-hidden border-2 border-white/20 bg-slate-900 p-1">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9bny6poWo43RL0Nf0-9AuM8yOlqGrvkYsf9zJP_8KSQ&s=10" 
+                             alt="Profile Picture" 
+                             class="w-full h-full object-cover rounded-full group-hover:scale-105 transition duration-500">
+                    </div>
+                    <!-- Verified Badge -->
+                    <div class="absolute bottom-1 right-1 bg-brand-cyan text-slate-950 p-1.5 rounded-full shadow-lg text-xs flex items-center justify-center border-2 border-slate-900" title="Verified Creator">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                </div>
+
+                <!-- Title & Copywriting Badge -->
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-semibold tracking-wide uppercase mb-3">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                    Hanya manusia biasa
+                </div>
+
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-200 to-cyan-400">
+                    Oholiab Mogurowa
+                </h1>
+                
+                <p class="mt-2 text-sm text-slate-400 leading-relaxed max-w-xs font-normal">
+                    Posting kalo ingat :)<span class="text-cyan-400 font-medium"></span>
+                </p>
+            </header>
+
+            <!-- LINK BUTTONS SECTION (HANYA TIKTOK & INSTAGRAM) -->
+            <section class="w-full mt-8 space-y-4">
+
+                <!-- TikTok Button -->
+                <a href="https://www.tiktok.com/@gak..tau23?_r=1&_t=ZS-98WRdD2CGcz" target="_blank" rel="noopener noreferrer" 
+                   class="group relative block w-full p-4 rounded-2xl bg-brand-card backdrop-blur-xl border border-slate-800 hover:border-cyan-500/50 shadow-lg hover:shadow-cyan-500/20 transition-all duration-300 hover:-translate-y-1">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 rounded-xl bg-slate-900/80 border border-slate-700/50 flex items-center justify-center text-white text-xl group-hover:bg-gradient-to-tr group-hover:from-cyan-500 group-hover:to-blue-600 transition-all duration-300">
+                                <i class="fa-brands fa-tiktok"></i>
+                            </div>
+                            <div class="text-left">
+                                <h2 class="text-base font-bold text-white group-hover:text-cyan-300 transition-colors">TikTok Main Channel</h2>
+                                <p class="text-xs text-slate-400">Posting hasil cinematic</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-slate-500 group-hover:text-cyan-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 text-sm"></i>
+                    </div>
+                </a>
+
+                <!-- Instagram Button -->
+                <a href="https://www.instagram.com/mas_paijo23?igsh=ZzBvZ2E2bHJjOXBy" target="_blank" rel="noopener noreferrer" 
+                   class="group relative block w-full p-4 rounded-2xl bg-brand-card backdrop-blur-xl border border-slate-800 hover:border-indigo-500/50 shadow-lg hover:shadow-indigo-500/20 transition-all duration-300 hover:-translate-y-1">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 rounded-xl bg-slate-900/80 border border-slate-700/50 flex items-center justify-center text-white text-xl group-hover:bg-gradient-to-tr group-hover:from-purple-600 group-hover:to-indigo-500 transition-all duration-300">
+                                <i class="fa-brands fa-instagram"></i>
+                            </div>
+                            <div class="text-left">
+                                <h2 class="text-base font-bold text-white group-hover:text-indigo-300 transition-colors">Official Instagram</h2>
+                                <p class="text-xs text-slate-400">Sama juga, buat upload cinematic</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-slate-500 group-hover:text-indigo-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 text-sm"></i>
+                    </div>
+                </a>
+
+            </section>
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="mt-12 text-center text-xs text-slate-500">
+            <p>© 2026 Oholiab Surya Saputra Mogurowa. All rights reserved.</p>
+            <p class="mt-1 text-[10px] text-slate-600 tracking-wider uppercase">Built with Cyber Animated Background</p>
+        </footer>
+
+    </main>
+
+    <!-- SCRIPT LOADING SCREEN -->
+    <script>
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            
+            setTimeout(() => {
+                loader.classList.add('opacity-0', 'pointer-events-none');
+                
+                setTimeout(() => {
+                    loader.remove();
+                }, 700);
+            }, 1200);
+        });
+    </script>
+</body>
+</html>
